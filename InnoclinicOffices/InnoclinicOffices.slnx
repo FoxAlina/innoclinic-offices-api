@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/Core/">
+    <Project Path="InnoclinicOffices.Application/InnoclinicOffices.Application.csproj" />
+    <Project Path="InnoclinicOffices.Domain/InnoclinicOffices.Domain.csproj" />
+  </Folder>
+  <Folder Name="/Infrastructure/">
+    <Project Path="InnoclinicOffices.Infrastructure/InnoclinicOffices.Infrastructure.csproj" Id="ba7ea296-c46b-476c-8776-1abcaadff695" />
+    <Project Path="InnoclinicOffices.Persistence/InnoclinicOffices.Persistence.csproj" />
+  </Folder>
+  <Folder Name="/Presentation/">
+    <Project Path="InnoclinicOffices.WebApi/InnoclinicOffices.WebApi.csproj" />
+  </Folder>
+</Solution>
