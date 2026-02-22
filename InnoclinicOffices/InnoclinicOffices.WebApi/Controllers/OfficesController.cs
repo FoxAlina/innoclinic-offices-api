@@ -1,6 +1,7 @@
-﻿using MediatR;
-using Microsoft.AspNetCore.Mvc;
+﻿using InnoclinicOffices.Application.UseCases.Offices.Commands.CreateOffice;
 using InnoclinicOffices.Application.UseCases.Offices.Queries.GetOfficesList;
+using MediatR;
+using Microsoft.AspNetCore.Mvc;
 
 namespace InnoclinicOffices.WebApi.Controllers;
 
@@ -24,6 +25,24 @@ public class OfficesController : ControllerBase
         //if (query is null) return BadRequest();
 
         var response = await _mediator.Send(query);
+
+        if (response.Succcess)
+        {
+            return Ok(response);
+        }
+
+        return BadRequest(response);
+    }
+
+    [HttpPost("create-office")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> CreateOffice([FromBody] CreateOfficeCommand command)
+    {
+        if (command is null) return BadRequest();
+
+        var response = await _mediator.Send(command);
 
         if (response.Succcess)
         {

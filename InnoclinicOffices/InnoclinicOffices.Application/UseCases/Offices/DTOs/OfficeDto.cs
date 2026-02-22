@@ -2,6 +2,7 @@
 
 public record OfficeDto
 (
+    string Name,
     string Address,
     bool Status,
     string PhoneNumber,

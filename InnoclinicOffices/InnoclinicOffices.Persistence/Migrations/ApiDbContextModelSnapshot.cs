@@ -30,8 +30,8 @@ namespace InnoclinicOffices.Persistence.Migrations
 
                     b.Property<string>("Address")
                         .IsRequired()
-                        .HasMaxLength(150)
-                        .HasColumnType("character varying(150)");
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
 
                     b.Property<DateTimeOffset>("CreateDateTime")
                         .ValueGeneratedOnAdd()
@@ -44,10 +44,15 @@ namespace InnoclinicOffices.Persistence.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean");
 
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("character varying(60)");
+
                     b.Property<string>("PhoneNumber")
                         .IsRequired()
-                        .HasMaxLength(18)
-                        .HasColumnType("character varying(18)");
+                        .HasMaxLength(31)
+                        .HasColumnType("character varying(31)");
 
                     b.Property<bool>("Status")
                         .ValueGeneratedOnAdd()

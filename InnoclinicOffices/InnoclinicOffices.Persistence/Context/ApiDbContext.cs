@@ -21,13 +21,17 @@ namespace InnoclinicOffices.Persistence.Context
             {
                 entity.HasKey(x => x.Id);
 
+                entity.Property(x => x.Name)
+                    .IsRequired()
+                    .HasMaxLength(60);
+
                 entity.Property(x => x.Address)
                     .IsRequired()
-                    .HasMaxLength(150);
+                    .HasMaxLength(200);
 
                 entity.Property(x => x.PhoneNumber)
                     .IsRequired()
-                    .HasMaxLength(18);
+                    .HasMaxLength(31);
 
                 entity.Property(x => x.Status)
                     .HasDefaultValue(true);
