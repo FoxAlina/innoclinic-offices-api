@@ -1,4 +1,5 @@
 ﻿using InnoclinicOffices.Application.UseCases.Offices.Commands.CreateOffice;
+using InnoclinicOffices.Application.UseCases.Offices.Queries.GetOffice;
 using InnoclinicOffices.Application.UseCases.Offices.Queries.GetOfficesList;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
@@ -22,7 +23,23 @@ public class OfficesController : ControllerBase
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> GetOfficesList([FromQuery] GetOfficesListQuery query)
     {
-        //if (query is null) return BadRequest();
+        var response = await _mediator.Send(query);
+
+        if (response.Succcess)
+        {
+            return Ok(response);
+        }
+
+        return BadRequest(response);
+    }
+
+    [HttpGet("get-office")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> GetOfficeProfile([FromQuery] GetOfficeQuery query)
+    {
+        if (query is null) return BadRequest();
 
         var response = await _mediator.Send(query);
 
