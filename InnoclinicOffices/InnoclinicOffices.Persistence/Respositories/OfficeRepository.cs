@@ -27,6 +27,11 @@ public class OfficeRepository : BaseRepository<Office>, IOfficeRepository
         return await _dbContext.Offices.FirstOrDefaultAsync(o => o.Id == id);
     }
 
+    public async Task<Office?> GetByAddressAsync(string address, CancellationToken cancellationToken = default)
+    {
+        return await _dbContext.Offices.FirstOrDefaultAsync(o => o.Address == address);
+    }
+
     public void Insert(Office office)
     {
         _dbContext.Offices.Add(office);

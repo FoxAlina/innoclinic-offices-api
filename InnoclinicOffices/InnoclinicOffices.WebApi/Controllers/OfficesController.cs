@@ -1,4 +1,5 @@
 ﻿using InnoclinicOffices.Application.UseCases.Offices.Commands.CreateOffice;
+using InnoclinicOffices.Application.UseCases.Offices.Commands.EditOffice;
 using InnoclinicOffices.Application.UseCases.Offices.Queries.GetOffice;
 using InnoclinicOffices.Application.UseCases.Offices.Queries.GetOfficesList;
 using MediatR;
@@ -68,4 +69,23 @@ public class OfficesController : ControllerBase
 
         return BadRequest(response);
     }
+
+    [HttpPost("edit-office")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> EditOffice([FromBody] EditOfficeCommand command)
+    {
+        if (command is null) return BadRequest();
+
+        var response = await _mediator.Send(command);
+
+        if (response.Succcess)
+        {
+            return Ok(response);
+        }
+
+        return BadRequest(response);
+    }
+
 }
