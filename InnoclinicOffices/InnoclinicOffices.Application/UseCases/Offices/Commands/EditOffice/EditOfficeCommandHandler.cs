@@ -26,10 +26,10 @@ public class EditOfficeCommandHandler : IRequestHandler<EditOfficeCommand, BaseR
             if (office == null)
                 throw new OfficeDoesNotExistException();
 
-            office.Name = request.Name;
-            office.Address = request.Address;
-            office.PhoneNumber = request.PhoneNumber;
-            office.Status = request.Status;
+            office.Name = request.Name != null ? request.Name : office.Name;
+            office.Address = request.Address != null ? request.Address : office.Address;
+            office.PhoneNumber = request.PhoneNumber != null ? request.PhoneNumber : office.PhoneNumber;
+            office.Status = request.Status != null ? (bool)request.Status : office.Status;
 
             _officeRepository.Update(office);
             await _officeRepository.SaveAsync();
