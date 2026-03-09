@@ -2,6 +2,7 @@
 using InnoclinicOffices.Application.UseCases.Common;
 using InnoclinicOffices.Application.UseCases.Offices.DTOs;
 using InnoclinicOffices.Domain.Entities;
+using InnoclinicOffices.Domain.Exceptions;
 using MediatR;
 
 namespace InnoclinicOffices.Application.UseCases.Offices.Commands.CreateOffice;
@@ -21,7 +22,12 @@ public class CreateOfficeCommandHandler : IRequestHandler<CreateOfficeCommand, B
 
         try
         {
-            var office = new Office { 
+            var office = await _officeRepository.GetByAddressAsync(request.Address);
+
+            if (office != null)
+                throw new OfficeAlreadyExistsException();
+
+            office = new Office { 
                 Name = request.Name,
                 Address = request.Address,
                 PhoneNumber = request.PhoneNumber,
