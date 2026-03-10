@@ -26,7 +26,7 @@ public class ChangeOfficeStatusCommandHandler : IRequestHandler<ChangeOfficeStat
             if (office == null)
                 throw new OfficeDoesNotExistException();
 
-            office.Status = request.Status;
+            office.Status = request.StatusDto.Status;
 
             _officeRepository.Update(office);
             await _officeRepository.SaveAsync();

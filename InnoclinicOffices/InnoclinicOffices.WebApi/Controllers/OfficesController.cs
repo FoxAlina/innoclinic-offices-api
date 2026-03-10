@@ -72,11 +72,11 @@ public class OfficesController : ControllerBase
         return BadRequest(response);
     }
 
-    [HttpPost("edit-office")]
+    [HttpPost("edit-office/{id}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> EditOffice([FromBody] EditOfficeCommand command)
+    public async Task<IActionResult> EditOffice(EditOfficeCommand command)
     {
         if (command is null) return BadRequest();
 
@@ -90,11 +90,11 @@ public class OfficesController : ControllerBase
         return BadRequest(response);
     }
 
-    [HttpPost("change-status")]
+    [HttpPost("change-status/{id}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> ChangeStatus([FromBody] ChangeOfficeStatusCommand command)
+    public async Task<IActionResult> ChangeStatus(ChangeOfficeStatusCommand command)
     {
         if (command is null) return BadRequest();
 
@@ -125,4 +125,5 @@ public class OfficesController : ControllerBase
 
         return BadRequest(response);
     }
+
 }
