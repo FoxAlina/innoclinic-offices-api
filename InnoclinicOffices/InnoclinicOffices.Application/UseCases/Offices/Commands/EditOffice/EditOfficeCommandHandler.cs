@@ -21,7 +21,7 @@ public class EditOfficeCommandHandler : IRequestHandler<EditOfficeCommand, BaseR
 
         try
         {
-            var office = await _officeRepository.GetByIdAsync(request.id);
+            var office = await _officeRepository.GetByIdAsync(request.Id);
 
             if (office == null)
                 throw new OfficeDoesNotExistException();
