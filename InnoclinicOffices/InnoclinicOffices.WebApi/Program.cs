@@ -1,5 +1,6 @@
 using InnoclinicOffices.Infrastructure.Extensions;
 using InnoclinicOffices.Persistence.Extensions;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -16,6 +17,8 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 builder.Services.AddDbContext(connectionString)
     .AddMediatRComponents()
     .AddRepositories();
+
+builder.Services.Configure<ApiBehaviorOptions>(options => options.SuppressInferBindingSourcesForParameters = true);
 
 var app = builder.Build();
 
