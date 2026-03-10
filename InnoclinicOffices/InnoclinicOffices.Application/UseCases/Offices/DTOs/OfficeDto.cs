@@ -2,10 +2,10 @@
 
 public record OfficeDto
 (
+    Guid OfficeId,
     string Name,
     string Address,
     bool Status,
     string PhoneNumber,
-    Guid OfficeId,
     DateTimeOffset CreateDateTime
 );

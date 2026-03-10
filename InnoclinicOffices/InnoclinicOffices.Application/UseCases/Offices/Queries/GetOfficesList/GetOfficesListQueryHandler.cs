@@ -33,11 +33,11 @@ public class GetOfficesListQueryHandler : IRequestHandler<GetOfficesListQuery, B
             foreach (var office in officeList)
             {
                 officesDtos.Add(new OfficeDto(
+                    office.Id,
                     office.Name,
                     office.Address,
                     office.Status,
                     office.PhoneNumber,
-                    office.Id,
                     office.CreateDateTime));
             }
 

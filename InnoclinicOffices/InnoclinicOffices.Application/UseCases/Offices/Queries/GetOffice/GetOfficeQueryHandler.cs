@@ -29,11 +29,11 @@ public class GetOfficeQueryHandler : IRequestHandler<GetOfficeQuery, BaseRespons
             }
 
             response.Data = new OfficeDto(
+                office.Id,
                 office.Name,
                 office.Address,
                 office.Status,
                 office.PhoneNumber,
-                office.Id,
                 office.CreateDateTime);
 
             if (response.Data is not null)

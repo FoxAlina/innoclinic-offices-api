@@ -31,12 +31,13 @@ public class CreateOfficeCommandHandler : IRequestHandler<CreateOfficeCommand, B
                 Name = request.Name,
                 Address = request.Address,
                 PhoneNumber = request.PhoneNumber,
+                Status = request.Status
             };
 
             _officeRepository.Insert(office);
             await _officeRepository.SaveAsync();
 
-            response.Data = new OfficeDto(office.Name, office.Address, office.Status, office.PhoneNumber, office.Id, office.CreateDateTime);
+            response.Data = new OfficeDto(office.Id, office.Name, office.Address, office.Status, office.PhoneNumber, office.CreateDateTime);
 
             if (response.Data is not null)
             {

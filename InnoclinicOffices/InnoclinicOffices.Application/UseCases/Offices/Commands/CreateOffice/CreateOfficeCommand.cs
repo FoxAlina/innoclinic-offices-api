@@ -8,5 +8,6 @@ public record CreateOfficeCommand
 (
     string Name,
     string Address,
-    string PhoneNumber
+    string PhoneNumber,
+    bool Status
 ) : IRequest<BaseResponse<OfficeDto>>;
