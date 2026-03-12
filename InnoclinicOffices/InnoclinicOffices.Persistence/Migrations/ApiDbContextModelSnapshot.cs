@@ -38,6 +38,9 @@ namespace InnoclinicOffices.Persistence.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
+                    b.Property<Guid>("CreatorUserId")
+                        .HasColumnType("uuid");
+
                     b.Property<DateTimeOffset?>("DeleteDateTime")
                         .HasColumnType("timestamp with time zone");
 
@@ -61,9 +64,6 @@ namespace InnoclinicOffices.Persistence.Migrations
 
                     b.Property<DateTimeOffset?>("UpdateDateTime")
                         .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid>("UserId")
-                        .HasColumnType("uuid");
 
                     b.HasKey("Id");
 
