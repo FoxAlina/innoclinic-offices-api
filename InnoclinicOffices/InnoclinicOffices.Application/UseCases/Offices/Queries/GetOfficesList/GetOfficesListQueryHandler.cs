@@ -24,9 +24,7 @@ public class GetOfficesListQueryHandler : IRequestHandler<GetOfficesListQuery, B
             var officeList = await _officeRepository.GetAllAsync();
 
             if (officeList == null)
-            {
                 throw new DomainException("Offices info was not found.");
-            }
 
             List<OfficeDto> officesDtos = new List<OfficeDto>();
 
