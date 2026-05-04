@@ -24,9 +24,7 @@ public class GetOfficeQueryHandler : IRequestHandler<GetOfficeQuery, BaseRespons
             var office = await _officeRepository.GetByIdAsync(request.Id);
 
             if (office == null)
-            {
-                throw new DomainException("Office was not found.");
-            }
+                throw new OfficeDoesNotExistException();
 
             response.Data = new OfficeDto(
                 office.Id,

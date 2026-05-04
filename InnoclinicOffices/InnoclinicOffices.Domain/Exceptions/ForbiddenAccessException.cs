@@ -1,0 +1,6 @@
+﻿namespace InnoclinicOffices.Domain.Exceptions;
+
+public class ForbiddenAccessException : Exception
+{
+    public ForbiddenAccessException() : base("Action is forbidden.") { }
+}
